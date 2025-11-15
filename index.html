@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>BGEO – Bitcoin Global Eternal Oasis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 배경 효과 -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-left"></div>
+  <div class="bg-orb orb-right"></div>
+  <div class="bg-noise"></div>
+
+  <!-- 헤더 -->
+  <header id="topHeader">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <span>BGEO</span>
+      </div>
+      <nav class="nav">
+        <a href="#section-about" data-i18n="nav_about"></a>
+        <a href="#section-utility" data-i18n="nav_utility"></a>
+        <a href="#section-token" data-i18n="nav_token"></a>
+        <a href="#section-roadmap" data-i18n="nav_roadmap"></a>
+        <a href="#section-exchanges" data-i18n="nav_exchanges"></a>
+      </nav>
+      <div class="header-right">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Language">
+          <option value="ko">한국어</option>
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="hero-left fade" data-fade>
+        <h1 class="hero-title" data-i18n="hero_title"></h1>
+        <p class="hero-sub" data-i18n="hero_sub"></p>
+
+        <div class="hero-actions">
+          <button class="btn primary" id="btnTrade">
+            <span class="icon">⬤</span>
+            <span data-i18n="hero_primary_cta"></span>
+          </button>
+          <a class="btn outline" id="btnWhitepaper" target="_blank" rel="noopener">
+            <span data-i18n="hero_secondary_cta"></span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <span class="metric-label" data-i18n="metric_price_label"></span>
+            <span class="metric-value" id="metricPrice">$0.000</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label" data-i18n="metric_fdv_label"></span>
+            <span class="metric-value" id="metricFdv">$0.0M</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label" data-i18n="metric_vol_label"></span>
+            <span class="metric-value" id="metricVol">$0.00M</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label" data-i18n="metric_supply_label"></span>
+            <span class="metric-value" id="metricSupply">0.0M BGEO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 실시간 패널 -->
+      <div class="hero-panel tilt fade" data-fade id="heroPanel">
+        <div class="hero-panel-inner">
+          <div class="panel-top">
+            <div class="token-tag">
+              <span class="bullet"></span>
+              <span>BGEO · LIVE MARKET PANEL</span>
+            </div>
+            <span id="panelTime">Syncing…</span>
+          </div>
+
+          <div class="price-main">
+            <div class="price-value" id="panelPrice">$0.000</div>
+            <div class="price-change" id="panelChange">+0.0%</div>
+          </div>
+          <div class="price-sub" id="panelSub">24h High $0.000 · Low $0.000</div>
+
+          <div class="chart-shell">
+            <div class="chart-grid"></div>
+            <div class="chart-line"></div>
+            <div class="chart-glow"></div>
+            <div class="chart-footer">
+              <span>1H · 4H · 1D · 1W</span>
+              <span>Spot & CEX aggregated view</span>
+            </div>
+          </div>
+
+          <div class="panel-stats">
+            <div>
+              <div class="stat-label">FDV</div>
+              <div class="stat-value" id="statFdv">$0.0M</div>
+            </div>
+            <div>
+              <div class="stat-label">24h Vol</div>
+              <div class="stat-value" id="statVol">$0.00M</div>
+            </div>
+            <div>
+              <div class="stat-label">Circ.</div>
+              <div class="stat-value" id="statSupply">0.0M</div>
+            </div>
+          </div>
+
+          <div class="ticker-wrap">
+            <div class="ticker" id="liveTicker">
+              <span>BGEO/USDT · Mid: <b id="tickerMid">$0.000</b> · Volatility σ: <b id="tickerSigma">0.0%</b></span>
+              <span>BGEO spot liquidity expanding across CEX & on-chain rails</span>
+              <span>Energy-backed infra · MENA cluster · Cross-border payment rail</span>
+              <span>BGEO/USDT · Mid: <b>$0.000</b> · Latency-optimized routing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / UTILITY -->
+    <section class="section container fade" id="section-about" data-fade>
+      <h2 class="section-title" data-i18n="section_about_title"></h2>
+      <p class="section-sub" data-i18n="section_about_sub"></p>
+
+      <div class="feature-grid" id="section-utility">
+        <article class="feature-card">
+          <div class="feature-inner">
+            <div class="feature-label" data-i18n="util1_label"></div>
+            <div class="feature-title" data-i18n="util1_title"></div>
+            <p class="feature-text" data-i18n="util1_text"></p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-inner">
+            <div class="feature-label" data-i18n="util2_label"></div>
+            <div class="feature-title" data-i18n="util2_title"></div>
+            <p class="feature-text" data-i18n="util2_text"></p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-inner">
+            <div class="feature-label" data-i18n="util3_label"></div>
+            <div class="feature-title" data-i18n="util3_title"></div>
+            <p class="feature-text" data-i18n="util3_text"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOKEN + ROADMAP -->
+    <section class="section container fade" id="section-token" data-fade>
+      <h2 class="section-title" data-i18n="token_section_title"></h2>
+      <p class="section-sub" data-i18n="token_section_sub"></p>
+
+      <div class="twocol">
+        <div class="token-box glass">
+          <div class="token-row">
+            <span class="label">Token</span>
+            <span>BGEO · Bitcoin Global Eternal Oasis</span>
+          </div>
+          <div class="token-row">
+            <span class="label">Chain</span>
+            <span>ERC-20 · CEX/DEX, L2 & Multi-chain bridge 예정</span>
+          </div>
+          <div class="token-row">
+            <span class="label">Total Supply</span>
+            <span>105,000,000 BGEO</span>
+          </div>
+          <div class="token-row">
+            <span class="label">Fee Capture</span>
+            <span data-i18n="token_fee_capture"></span>
+          </div>
+          <div class="token-row">
+            <span class="label">Allocation (예시)</span>
+            <span data-i18n="token_allocation"></span>
+          </div>
+
+          <div class="token-pill-row">
+            <span class="token-pill">Staking Reward</span>
+            <span class="token-pill">Treasury-backed Structure</span>
+            <span class="token-pill">MENA / APAC Payment Rail</span>
+          </div>
+        </div>
+
+        <div class="glass token-roadmap" id="section-roadmap">
+          <div class="timeline">
+            <div class="step">
+              <h4 data-i18n="roadmap_phase1_title"></h4>
+              <p data-i18n="roadmap_phase1_text"></p>
+            </div>
+            <div class="step">
+              <h4 data-i18n="roadmap_phase2_title"></h4>
+              <p data-i18n="roadmap_phase2_text"></p>
+            </div>
+            <div class="step">
+              <h4 data-i18n="roadmap_phase3_title"></h4>
+              <p data-i18n="roadmap_phase3_text"></p>
+            </div>
+            <div class="step">
+              <h4 data-i18n="roadmap_phase4_title"></h4>
+              <p data-i18n="roadmap_phase4_text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCHANGES -->
+    <section class="section container fade" id="section-exchanges" data-fade>
+      <h2 class="section-title" data-i18n="exchanges_section_title"></h2>
+      <p class="section-sub" data-i18n="exchanges_section_sub"></p>
+
+      <div class="glass exchanges-box">
+        <div class="exchange-bar">
+          <!-- 실제 거래 링크들 -->
+          <a class="ex-tag" href="https://www.mexc.com/exchange/BGEO_USDT" target="_blank" rel="noopener">
+            MEXC · BGEO/USDT
+          </a>
+          <a class="ex-tag" href="https://www.bitmart.com/en-US/crypto/BGEO" target="_blank" rel="noopener">
+            BitMart · BGEO/USDT
+          </a>
+          <a class="ex-tag" href="https://coinmarketcap.com/currencies/bitcoin-global-eternal-oasis/" target="_blank" rel="noopener">
+            View on CoinMarketCap
+          </a>
+        </div>
+        <p class="ex-note" data-i18n="exchanges_note"></p>
+      </div>
+
+      <div class="docs-actions">
+        <a class="btn outline" id="btnDocs" target="_blank" rel="noopener">
+          Whitepaper · Docs
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text"></p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/lang.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
